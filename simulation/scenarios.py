@@ -64,6 +64,16 @@ SCENARIOS: Dict[str, Dict[str, Any]] = {
             "W": 300,
         },
     },
+    "light": {
+        "description": "Balanced light (undersaturated) demand (250 veh/h per direction).",
+        "duration": SCENARIO_DURATION,
+        "rates": {
+            "N": 250,
+            "S": 250,
+            "E": 250,
+            "W": 250,
+        },
+    },
 }
 
 SCENARIO_ORDER = ["normal", "heavy", "unequal", "surge"]
