@@ -1,0 +1,26 @@
+{
+  "tag": "light_adaptive_seed1",
+  "controller": "AdaptiveController",
+  "duration": 1800,
+  "seed": 1,
+  "rates": {
+    "N": 250,
+    "S": 250,
+    "E": 250,
+    "W": 250
+  },
+  "avg_waiting_time": 13.123,
+  "p95_waiting_time": 43.0,
+  "max_vehicle_wait": 70.0,
+  "avg_travel_time": 58.409,
+  "avg_queue_length": 3.446,
+  "max_queue_length": 10,
+  "throughput": 487,
+  "vehicles_still_in_network_at_end": 13,
+  "max_waiting_per_direction": {
+    "N": 75.0,
+    "S": 52.0,
+    "E": 194.0,
+    "W": 227.0
+  }
+}

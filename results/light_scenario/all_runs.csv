@@ -1,0 +1,11 @@
+scenario,controller,seed,duration,avg_waiting_time,p95_waiting_time,max_vehicle_wait,avg_travel_time,avg_queue_length,max_queue_length,throughput,vehicles_still_in_network_at_end,max_wait_N,max_wait_S,max_wait_E,max_wait_W,tag
+light,fixed,1,1800,9.626,30.0,59.0,54.324,2.542,7,487,13,175.0,53.0,57.0,56.0,light_fixed_seed1
+light,adaptive,1,1800,13.123,43.0,70.0,58.409,3.446,10,487,13,75.0,52.0,194.0,227.0,light_adaptive_seed1
+light,fixed,2,1800,11.121,33.75,77.0,56.475,2.906,9,486,14,182.0,165.0,249.0,105.0,light_fixed_seed2
+light,adaptive,2,1800,13.341,45.0,77.0,59.211,3.516,11,487,13,56.0,56.0,269.0,211.0,light_adaptive_seed2
+light,fixed,3,1800,10.488,31.75,53.0,55.586,2.746,9,486,14,73.0,58.0,108.0,138.0,light_fixed_seed3
+light,adaptive,3,1800,13.916,47.5,90.0,59.767,3.652,12,486,14,63.0,61.0,264.0,369.0,light_adaptive_seed3
+light,fixed,4,1800,10.122,31.0,74.0,54.693,2.685,8,485,15,119.0,73.0,247.0,59.0,light_fixed_seed4
+light,adaptive,4,1800,12.678,42.0,70.0,57.965,3.324,9,487,13,68.0,132.0,217.0,215.0,light_adaptive_seed4
+light,fixed,5,1800,10.901,33.0,58.0,56.163,2.824,9,486,14,155.0,62.0,54.0,170.0,light_fixed_seed5
+light,adaptive,5,1800,14.335,46.0,72.0,60.29,3.757,10,486,14,71.0,90.0,212.0,238.0,light_adaptive_seed5

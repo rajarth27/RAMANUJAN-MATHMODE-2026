@@ -1,0 +1,26 @@
+{
+  "tag": "light_fixed_seed1",
+  "controller": "FixedTimeController",
+  "duration": 1800,
+  "seed": 1,
+  "rates": {
+    "N": 250,
+    "S": 250,
+    "E": 250,
+    "W": 250
+  },
+  "avg_waiting_time": 9.626,
+  "p95_waiting_time": 30.0,
+  "max_vehicle_wait": 59.0,
+  "avg_travel_time": 54.324,
+  "avg_queue_length": 2.542,
+  "max_queue_length": 7,
+  "throughput": 487,
+  "vehicles_still_in_network_at_end": 13,
+  "max_waiting_per_direction": {
+    "N": 175.0,
+    "S": 53.0,
+    "E": 57.0,
+    "W": 56.0
+  }
+}
