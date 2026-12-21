@@ -1,0 +1,26 @@
+{
+  "tag": "unequal_fixed_seed8",
+  "controller": "FixedTimeController",
+  "duration": 1800,
+  "seed": 8,
+  "rates": {
+    "N": 700,
+    "S": 700,
+    "E": 200,
+    "W": 200
+  },
+  "avg_waiting_time": 74.736,
+  "p95_waiting_time": 252.65,
+  "max_vehicle_wait": 392.0,
+  "avg_travel_time": 155.441,
+  "avg_queue_length": 28.412,
+  "max_queue_length": 48,
+  "throughput": 628,
+  "vehicles_still_in_network_at_end": 68,
+  "max_waiting_per_direction": {
+    "N": 2308.0,
+    "S": 1614.0,
+    "E": 42.0,
+    "W": 43.0
+  }
+}
