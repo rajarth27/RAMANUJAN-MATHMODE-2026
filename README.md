@@ -56,13 +56,26 @@ TRAFFIQ/
 │   ├── measure_saturation_flow.py  # Standalone stop-line induction-loop experiment
 │   ├── run_alt_a_comparison.py     # 20-run Alternative A (optimizer_v2) ablation
 │   ├── run_v3_comparison.py        # 20-run optimizer_v3 ablation
-│   └── run_static_baseline.py      # Static 50/10 baseline on unequal & surge
+│   ├── run_static_baseline.py      # Static 50/10 baseline on unequal & surge
+│   ├── check_depart_delay.py       # Off-network spawn-delay (departDelay) audit
+│   ├── saturation_table.py         # Degree of saturation X = demand / capacity table
+│   ├── run_more_seeds.py           # Seeds 6-10 for fixed & adaptive (40 runs)
+│   ├── seed_statistics.py          # 10-seed paired bootstrap CI & Wilcoxon tests
+│   ├── run_light_scenario.py       # Undersaturated light scenario (250 veh/h each)
+│   └── metrics.py                  # Pure tested aggregation helpers for dashboard
 ├── docs/
 │   ├── assumptions.md              # Units, constants & modeling assumptions
-│   └── adaptive_model.md           # Plain-language model notes, units note & ablations
+│   ├── adaptive_model.md           # Plain-language model notes, units note & ablations
+│   ├── degree_of_saturation.md     # X = demand / capacity analysis
+│   ├── seed_statistics.md          # 10-seed bootstrap CI & Wilcoxon report
+│   ├── DEMO_SCRIPT.md              # 3-minute spoken judge demo script
+│   ├── controller_improvement_proposal.md  # Design proposal (not implemented)
+│   └── README_numbers.md           # Audit mapping every README number to its CSV
+├── scripts/
+│   └── demo.ps1                    # PowerShell live demo launcher (fixed then adaptive)
 ├── results/                        # Saved CSVs, JSONs, notes & PNG figures
 ├── tests/                          # Unit & smoke tests (pytest)
-├── dashboard/app.py                # Placeholder (dashboard not built yet)
+├── dashboard/app.py                # Streamlit dashboard (saved results + live SUMO-GUI tab)
 ├── main.py                         # CLI runner with --gui, --delay, --log-cycles
 ├── requirements.txt                # Pinned Python dependencies
 └── ARCHITECTURE.md                 # Initial architecture proposal
@@ -111,11 +124,21 @@ python -m evaluation.run_v3_comparison
 python -m evaluation.run_static_baseline
 
 # Standalone saturation-flow experiment (5 seeds, 100% straight + 70/15/15)
-python -m evaluation.measure_saturation_flow --mode both
+.\.venv\Scripts\python.exe -m evaluation.measure_saturation_flow --mode both
 
-# Tests
-pytest -v --ignore=tests/test_runner.py   # 41 fast pure-Python unit tests
-pytest -v                                 # includes TraCI smoke test (launches SUMO)
+# Validation, 10-seed statistics, and light-traffic scenario
+.\.venv\Scripts\python.exe -m evaluation.check_depart_delay
+.\.venv\Scripts\python.exe -m evaluation.saturation_table
+.\.venv\Scripts\python.exe -m evaluation.run_more_seeds
+.\.venv\Scripts\python.exe -m evaluation.seed_statistics
+.\.venv\Scripts\python.exe -m evaluation.run_light_scenario
+
+# Streamlit dashboard (saved results + live SUMO-GUI tab)
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+
+# Tests (note: use venv python directly if PowerShell activation is blocked)
+.\.venv\Scripts\python.exe -m pytest -v --ignore=tests/test_runner.py   # 45 fast pure-Python unit tests
+.\.venv\Scripts\python.exe -m pytest -v                                 # includes TraCI smoke test
 ```
 
 ---
@@ -172,4 +195,11 @@ Key takeaways:
 - **Simulated demand** (`70/15/15` fixed turning split), not real-world detector/camera data.
 - **Five random seeds (`n = 5`)** per scenario; small differences on `normal` fall within seed variance.
 - **Boundary queuing:** On `unequal` and `surge`, fixed control backs up to the 250 m edge limit and holds excess vehicles off-network.
-- **Not built yet:** Interactive Streamlit dashboard (`dashboard/app.py` is a placeholder), ML demand prediction, multi-intersection coordination, and route optimization.
+- **Not built yet:** ML demand prediction, multi-intersection coordination, and route optimization.
+- **Hidden off-network delay (`departDelay`, seed 1):** In saturated runs, SUMO holds extra vehicles off-network when the `242.8 m` edge fills. From `results/delay_check/depart_delay_summary.csv`: `unequal` `fixed` had `mean_departDelay = 48.12 s` (`193` never inserted) vs `adaptive` `29.98 s` (`60` never inserted); `heavy` `fixed` had `39.28 s` (`162` never inserted) vs `adaptive` `32.78 s` (`174` never inserted).
+- **10-seed paired statistics (`results/seed_statistics/seed_statistics.csv`):**
+  - `unequal`: adaptive wins **`10/10` seeds** on avg wait (`+36.89%`, 95% CI `[+31.79%, +41.72%]`, `p = 0.00195`), travel time (`+25.39%`), avg queue (`+27.74%`), and throughput (`+19.82%`); `9/10` on P95 wait (`+37.81%`).
+  - `surge`: adaptive wins **`10/10` seeds** on throughput (`+5.97%`, `[+4.46%, +7.58%]`, `p = 0.00195`) and `9/10` on P95 wait (`+13.27%`, `[+6.89%, +19.54%]`), but `max_queue_length` is worse (`-22.27%`, `0/10`).
+  - `normal` & `heavy`: mean wait CIs both include `0` (`normal`: `-10.19%`, `[-25.23%, +3.18%]`; `heavy`: `-1.11%`, `[-6.37%, +3.91%]`), and `heavy` `max_queue_length` is worse (`-18.82%`, `0/10`).
+- **Light-traffic check (`250 veh/h` each, `X@30s = 0.628` NS / `0.640` EW, 5 seeds):** `fixed` beat `adaptive` on `5/5` seeds (`10.45 s` vs `13.48 s` avg wait, `results/light_scenario/summary_table.csv`). Adaptive switching hurts slightly on balanced undersaturated traffic — see the unimplemented hysteresis/blend proposal in `docs/controller_improvement_proposal.md`.
+- **Dashboard & live demo:** Ready via `.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py` and `.\scripts\demo.ps1`. See `docs/README_numbers.md` for every number's source CSV.

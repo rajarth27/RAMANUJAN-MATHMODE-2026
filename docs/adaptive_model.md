@@ -177,3 +177,8 @@ Results recorded from `results/v3_comparison/summary_table.csv` and
 - `optimizer_v3` beat all other controllers on `normal` (`34.81 s`, `+6.17%` vs `fixed`, `+11.64%` vs original `adaptive`).
 - On `unequal`, the static `fixed_50_10` baseline recovers most of the gap over `30/30` (`51.49 s`), but original `adaptive` still leads (`47.15 s`).
 - On `surge`, `fixed_50_10` degrades severely (`89.99 s`, `-76.06%` vs `30/30`), demonstrating why dynamic adaptation is required when demand shifts over time.
+
+### Additional Validation (10-Seed Stats & Light Traffic)
+- **10 paired seeds (`results/seed_statistics/seed_statistics.csv`):** On `unequal`, `adaptive` beats `fixed` on `10/10` seeds for avg wait (`+36.89%`, 95% CI `[+31.79%, +41.72%]`, `p = 0.00195`), travel time (`+25.39%`), avg queue (`+27.74%`), and throughput (`+19.82%`). On `surge`, throughput (`+5.97%`, `10/10`) and P95 wait (`+13.27%`, `9/10`) improve significantly, while `max_queue_length` worsens (`-22.27%`, `0/10`). On `normal` and `heavy`, avg-wait CIs include `0`.
+- **Light balanced traffic (`250 veh/h` each, `results/light_scenario/summary_table.csv`, 5 seeds):** `fixed` beats `adaptive` on `5/5` seeds (`10.452 s` vs `13.479 s` avg wait), confirming that reacting to random noise in undersaturated balanced traffic adds unnecessary delay.
+- **Hidden `departDelay` (`results/delay_check/depart_delay_summary.csv`, seed 1):** In saturated `unequal`, `fixed` had `mean_departDelay = 48.124 s` (`193` never inserted) vs `adaptive` `29.981 s` (`60` never inserted), meaning tripinfo `waitingTime` alone undercounts true delay in saturated runs.

@@ -1,0 +1,21 @@
+# Numbers Used in `README.md` & Docs (Audit Appendix)
+
+Every numerical claim cited in `README.md`, `docs/adaptive_model.md`, and
+`docs/assumptions.md` traces directly to a saved CSV under `results/`.
+
+| Source CSV | Metric / Claim | Exact Value(s) |
+| --- | --- | --- |
+| `results/saturation_flow/saturation_flow_summary.csv` | Default `70/15/15` combined-group green saturation flow | `NS = 0.4867 ± 0.113 veh/s` (`876.0 veh/h/lane`), `EW = 0.4771 ± 0.0911 veh/s` (`858.7 veh/h/lane`), `n = 125` phases |
+| `results/saturation_flow/saturation_flow_summary.csv` | Straight `100%` combined-group green saturation flow | `NS = 0.9619 ± 0.0246 veh/s` (`1731.3 veh/h/lane`), `EW = 0.9627 ± 0.0234 veh/s` (`1732.8 veh/h/lane`), `n = 125` phases |
+| `results/delay_check/depart_delay_summary.csv` | `heavy` seed 1 `fixed` | `route = 1100`, `done = 851`, `in_net = 87`, `uninserted = 162`, `mean_departDelay = 39.284 s`, `max = 464.16 s`, `mean_wait = 70.485 s`, `wait+DD = 109.769 s` |
+| `results/delay_check/depart_delay_summary.csv` | `heavy` seed 1 `adaptive` | `route = 1100`, `done = 835`, `in_net = 91`, `uninserted = 174`, `mean_departDelay = 32.782 s`, `max = 436.52 s`, `mean_wait = 79.709 s`, `wait+DD = 112.491 s` |
+| `results/delay_check/depart_delay_summary.csv` | `unequal` seed 1 `fixed` | `route = 900`, `done = 639`, `in_net = 68`, `uninserted = 193`, `mean_departDelay = 48.124 s`, `max = 602.98 s`, `mean_wait = 70.203 s`, `wait+DD = 118.327 s` |
+| `results/delay_check/depart_delay_summary.csv` | `unequal` seed 1 `adaptive` | `route = 900`, `done = 777`, `in_net = 63`, `uninserted = 60`, `mean_departDelay = 29.981 s`, `max = 281.25 s`, `mean_wait = 37.111 s`, `wait+DD = 67.092 s` |
+| `results/saturation_table/degree_of_saturation.csv` | `X @ 30 s` (`C = 66 s`) | `normal`: `NS=1.004, EW=1.025`; `heavy`: `NS=1.381, EW=1.409`; `unequal`: `NS=1.758, EW=0.512`; `surge base`: `NS=0.753, EW=0.769`; `surge burst`: `NS=2.260, EW=0.769` |
+| `results/light_scenario/degree_of_saturation.csv` | `light` `X @ 30 s` (`C = 66 s`) | `NS = 0.628`, `EW = 0.640` |
+| `results/light_scenario/summary_table.csv` | `light` (5 seeds) `fixed` vs `adaptive` | `fixed`: `avg_wait = 10.452 ± 0.600 s`, `p95 = 31.900 s`, `travel = 55.448 s`, `avg_q = 2.741`, `max_q = 8.4`, `thr = 486.0`; `adaptive`: `avg_wait = 13.479 ± 0.654 s`, `p95 = 44.700 s`, `travel = 59.128 s`, `avg_q = 3.539`, `max_q = 10.4`, `thr = 486.6` |
+| `results/seed_statistics/seed_statistics.csv` | `unequal` (10 seeds) `fixed` vs `adaptive` | `avg_wait`: `75.175 → 47.485 s` (`+36.89%`, 95% CI `[+31.79%, +41.72%]`, `p=0.00195`, `10/10`); `p95`: `265.330 → 159.255 s` (`+37.81%`, `[+25.42%, +48.35%]`, `p=0.00391`, `9/10`); `travel`: `156.789 → 116.964 s` (`+25.39%`, `[+22.83%, +27.98%]`, `p=0.00195`, `10/10`); `avg_q`: `28.723 → 20.782` (`+27.74%`, `[+22.94%, +32.30%]`, `p=0.00195`, `10/10`); `max_q`: `48.6 → 47.4` (`+2.44%`, `[-3.71%, +8.79%]`, CI includes 0, `p=0.51562`, `5/10`); `throughput`: `624.0 → 747.4` (`+19.82%`, `[+17.13%, +22.56%]`, `p=0.00195`, `10/10`) |
+| `results/seed_statistics/seed_statistics.csv` | `surge` (10 seeds) `fixed` vs `adaptive` | `avg_wait`: `51.180 → 52.008 s` (`-1.92%`, `[-9.12%, +5.34%]`, CI includes 0); `p95`: `222.080 → 190.815 s` (`+13.27%`, `[+6.89%, +19.54%]`, `p=0.00391`, `9/10`); `max_q`: `50.6 → 61.9` (`-22.27%`, `[-25.48%, -18.59%]`, `p=0.00195`, `0/10`); `throughput`: `674.3 → 714.4` (`+5.97%`, `[+4.46%, +7.58%]`, `p=0.00195`, `10/10`) |
+| `results/seed_statistics/seed_statistics.csv` | `normal` & `heavy` (10 seeds) | `normal` `avg_wait`: `32.606 → 35.214 s` (`-10.19%`, `[-25.23%, +3.18%]`, CI includes 0, `5/10`); `heavy` `avg_wait`: `81.573 → 82.076 s` (`-1.11%`, `[-6.37%, +3.91%]`, CI includes 0, `5/10`); `heavy` `max_q`: `67.7 → 80.0` (`-18.82%`, `[-25.94%, -11.54%]`, `p=0.00391`, `0/10`) |
+| `results/v3_comparison/summary_table.csv` | 4-way 5-seed ablation means & switching | `normal` `adaptive_v3`: `avg_wait = 34.81 s`, `|dG| = 19.96 s`, `bnd = 8.4`; `normal` `adaptive_alt_a`: `42.70 s`, `|dG| = 18.26 s`, `bnd = 7.2`; `normal` `adaptive`: `39.39 s`, `|dG| = 26.58 s`, `bnd = 14.4` |
+| `results/static_baseline/summary_table.csv` | Static `fixed_50_10` (5 seeds) | `unequal`: `avg_wait = 51.49 s`, `p95 = 184.30 s`, `thr = 753.2`; `surge`: `avg_wait = 89.99 s`, `p95 = 404.17 s`, `thr = 672.2` |
