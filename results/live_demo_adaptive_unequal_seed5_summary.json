@@ -1,0 +1,26 @@
+{
+  "tag": "live_demo_adaptive_unequal_seed5",
+  "controller": "AdaptiveController",
+  "duration": 400,
+  "seed": 5,
+  "rates": {
+    "N": 700,
+    "S": 700,
+    "E": 200,
+    "W": 200
+  },
+  "avg_waiting_time": 19.039,
+  "p95_waiting_time": 52.0,
+  "max_vehicle_wait": 78.0,
+  "avg_travel_time": 70.884,
+  "avg_queue_length": 9.418,
+  "max_queue_length": 18,
+  "throughput": 155,
+  "vehicles_still_in_network_at_end": 47,
+  "max_waiting_per_direction": {
+    "N": 502.0,
+    "S": 170.0,
+    "E": 197.0,
+    "W": 259.0
+  }
+}

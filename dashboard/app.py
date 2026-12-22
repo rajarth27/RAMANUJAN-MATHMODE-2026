@@ -1,7 +1,7 @@
 """TRAFFIQ Streamlit Dashboard — real saved simulation results + live SUMO-GUI demo.
 
 Run from the TRAFFIQ root directory:
-    .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+    .venv\Scripts\python.exe -m streamlit run dashboard/app.py
 """
 
 from pathlib import Path
@@ -186,14 +186,24 @@ with tab_overview:
                 st.plotly_chart(fig_thr, use_container_width=True)
                 st.caption(f"Source: `{src_label}` (n = {n_seeds} seeds, mean ± std)")
 
-        # Paired 10-seed statistics (if generated)
+             # Paired 10-seed statistics (if generated)
         st.subheader("Paired Seed Statistics (10 seeds: bootstrap 95% CI & Wilcoxon p-value)")
+
         if seed_stats_df is not None:
             ss_scen = seed_stats_df[seed_stats_df["scenario"] == chosen]
+
             if ss_scen.empty:
-                st.info(f"No 10-seed paired statistics computed for scenario '{chosen}'.")
+                st.info(f"No 10-seed paired statistics computed for scenario '{chosen}'")
             else:
-                st.dataframe(ss_scen, use_container_width=True, hide_index=True)
+                display_stats = ss_scen.copy()
+
+                if "ci_includes_zero" in display_stats.columns:
+                    display_stats["ci_includes_zero"] = display_stats["ci_includes_zero"].map({
+                        True: "Yes",
+                        False: "No"
+                    })
+
+                st.dataframe(display_stats, use_container_width=True, hide_index=True)
                 st.caption("Source: `results/seed_statistics/seed_statistics.csv` (seeds 1–10 combined)")
         else:
             st.warning(f"data not found: {seed_stats_path}")
